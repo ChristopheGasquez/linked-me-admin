@@ -7,6 +7,7 @@ import { TranslocoPipe } from '@jsverse/transloco';
 import { LangSwitcher } from '../../shared/components/lang-switcher/lang-switcher';
 import { SkipLink } from '../../shared/components/skip-link/skip-link';
 import { ThemeToggle } from '../../shared/components/theme-toggle/theme-toggle';
+import { RouteFocusDirective } from '../../shared/directives/route-focus.directive';
 import pkg from '../../../../package.json';
 
 @Component({
@@ -21,6 +22,7 @@ import pkg from '../../../../package.json';
     LangSwitcher,
     TranslocoPipe,
     SkipLink,
+    RouteFocusDirective,
   ],
   templateUrl: './public-layout.html',
   styleUrl: './public-layout.scss',
