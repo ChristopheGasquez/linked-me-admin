@@ -6,7 +6,8 @@ cat > /usr/share/nginx/html/config.json <<EOF
 {
   "apiUrl": "${API_URL:-}",
   "turnstileSiteKey": "${TURNSTILE_SITE_KEY:-}",
-  "returnUrlOrigins": "${RETURN_URL_ORIGINS:-}"
+  "returnUrlOrigins": "${RETURN_URL_ORIGINS:-}",
+  "planningUrl": "${PLANNING_URL:-}"
 }
 EOF
 exec "$@"
