@@ -91,6 +91,12 @@
     "empty": {
       "title": "No application linked to your account",
       "hint": "Application management is coming soon."
+    },
+    "apps": {
+      "planning": {
+        "title": "Planning",
+        "description": "Your typical weeks at a glance: create reusable weekly plannings for school, work, activities…"
+      }
     }
   },
   "auth": {

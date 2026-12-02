@@ -91,6 +91,12 @@
     "empty": {
       "title": "Aucune application liée à votre compte",
       "hint": "La gestion des applications arrive bientôt."
+    },
+    "apps": {
+      "planning": {
+        "title": "Planning",
+        "description": "Vos semaines types, en un coup d'œil : créez des plannings hebdomadaires réutilisables pour l'école, le travail, les activités…"
+      }
     }
   },
   "auth": {

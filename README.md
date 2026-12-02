@@ -38,11 +38,12 @@ npm install
 
 The app loads its runtime configuration from `public/config.json` at startup (via `provideAppInitializer`).
 
-| Key                | Description                                                  |
-| ------------------ | ------------------------------------------------------------ |
-| `apiUrl`           | Base URL of the linked-me API                                |
-| `turnstileSiteKey` | Cloudflare Turnstile site key                                |
-| `returnUrlOrigins` | Comma-separated origins allowed as `returnUrl` after sign-in |
+| Key                | Description                                                                 |
+| ------------------ | --------------------------------------------------------------------------- |
+| `apiUrl`           | Base URL of the linked-me API                                               |
+| `turnstileSiteKey` | Cloudflare Turnstile site key                                               |
+| `returnUrlOrigins` | Comma-separated origins allowed as `returnUrl` after sign-in                |
+| `planningUrl`      | URL of the Planning app, linked from the dashboard (card hidden when empty) |
 
 In development, `public/config.json` is committed with a local fallback value and ignored from git tracking:
 
@@ -188,6 +189,7 @@ At container startup, `docker-entrypoint.sh`:
 | `API_URL`            | Base URL of the linked-me API                                                                                |
 | `PORT`               | Port Nginx listens on (injected by Railway)                                                                  |
 | `RETURN_URL_ORIGINS` | Origins of the apps allowed to send users here to sign in (comma-separated, exact: `https://app.gasquez.fr`) |
+| `PLANNING_URL`       | URL of the Planning app, linked from the dashboard card shown to users with `realm:planning`                 |
 
 The API must be on the same site as the front (e.g. `linked-me-admin.gasquez.fr` → `linked-me-api.gasquez.fr`): the session cookies are `SameSite=Strict`, so a `*.up.railway.app` API URL would not work.
 
