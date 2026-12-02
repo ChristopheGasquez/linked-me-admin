@@ -1,0 +1,64 @@
+@use '@angular/material' as mat;
+
+// Startup screen of index.html, over the app until its first page (the App removes it)
+.app-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--lma-spacing-gap--xxl);
+  background-color: var(--mat-sys-background);
+
+  // The stored theme is only applied once the app runs: follow the system meanwhile
+  @media (prefers-color-scheme: dark) {
+    color-scheme: dark;
+    @include mat.theme(
+      (
+        color: (
+          theme-type: dark,
+          primary: mat.$azure-palette,
+        ),
+      )
+    );
+  }
+}
+
+.app-loader__brand {
+  font: var(--mat-sys-headline-small);
+  color: var(--mat-sys-primary);
+}
+
+// Indeterminate bar, like mat-progress-bar
+.app-loader__bar {
+  position: relative;
+  width: 200px;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background-color: var(--mat-sys-primary-container);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    width: 40%;
+    background-color: var(--mat-sys-primary);
+    animation: app-loader-slide 1.2s ease-in-out infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+}
+
+@keyframes app-loader-slide {
+  from {
+    left: -40%;
+  }
+  to {
+    left: 100%;
+  }
+}
