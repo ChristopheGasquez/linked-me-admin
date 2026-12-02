@@ -67,15 +67,9 @@ describe('App routes', () => {
     // Session already checked (no cookie): the /auth/me round trip is covered by the guard specs
     beforeEach(() => TestBed.inject(AuthService).clearSession());
 
-    it.each([
-      '/dashboard',
-      '/me',
-      '/admin/users',
-      '/admin/roles/3',
-      '/admin/audit',
-      '/admin/tasks',
-    ])('sends %s to the login page', async (url) =>
-      expect(await landingOf(url)).toBe('/auth/login'),
+    it.each(['/apps', '/me', '/admin/users', '/admin/roles/3', '/admin/audit', '/admin/tasks'])(
+      'sends %s to the login page',
+      async (url) => expect(await landingOf(url)).toBe('/auth/login'),
     );
 
     it.each([
@@ -93,14 +87,14 @@ describe('App routes', () => {
   });
 
   describe('signed in', () => {
-    it('redirects the root to the dashboard', async () => {
+    it('redirects the root to My apps', async () => {
       signIn();
-      expect(await landingOf('/')).toBe('/dashboard');
+      expect(await landingOf('/')).toBe('/apps');
     });
 
-    it('opens the dashboard without any permission', async () => {
+    it('opens My apps without any permission', async () => {
       signIn();
-      expect(await landingOf('/dashboard')).toBe('/dashboard');
+      expect(await landingOf('/apps')).toBe('/apps');
     });
 
     it('redirects /admin to the users list', async () => {
@@ -146,10 +140,10 @@ describe('App routes', () => {
     });
 
     it.each(['/auth/login', '/auth/register', '/auth/verify-email', '/auth/forgot-password'])(
-      'sends %s to the dashboard',
+      'sends %s to My apps',
       async (url) => {
         signIn();
-        expect(await landingOf(url)).toBe('/dashboard');
+        expect(await landingOf(url)).toBe('/apps');
       },
     );
 

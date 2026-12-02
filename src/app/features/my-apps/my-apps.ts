@@ -8,15 +8,15 @@ import { AuthService } from '../../core/services/auth.service';
 import { EmptyState } from '../../shared/components/empty-state/empty-state';
 
 @Component({
-  selector: 'app-dashboard',
+  selector: 'app-my-apps',
   imports: [TranslocoDirective, EmptyState, MatCard, MatCardContent],
-  styleUrl: './dashboard.scss',
+  styleUrl: './my-apps.scss',
   template: `
     <ng-container *transloco="let t">
-      <div class="dashboard">
-        <h1 class="dashboard__title">{{ t('common.title.dashboard') }}</h1>
+      <div class="my-apps">
+        <h1 class="my-apps__title">{{ t('common.title.apps') }}</h1>
         @if (showPlanning()) {
-          <div class="dashboard__apps">
+          <div class="my-apps__list">
             <a
               class="app-card"
               [href]="planningUrl">
@@ -33,9 +33,9 @@ import { EmptyState } from '../../shared/components/empty-state/empty-state';
                   }
                 </div>
                 <mat-card-content class="app-card__content">
-                  <h2 class="app-card__title">{{ t('dashboard.apps.planning.title') }}</h2>
+                  <h2 class="app-card__title">{{ t('apps.planning.title') }}</h2>
                   <p class="app-card__description">
-                    {{ t('dashboard.apps.planning.description') }}
+                    {{ t('apps.planning.description') }}
                   </p>
                 </mat-card-content>
               </mat-card>
@@ -44,14 +44,14 @@ import { EmptyState } from '../../shared/components/empty-state/empty-state';
         } @else {
           <app-empty-state
             icon="apps"
-            titleKey="dashboard.empty.title"
-            hintKey="dashboard.empty.hint" />
+            titleKey="apps.empty.title"
+            hintKey="apps.empty.hint" />
         }
       </div>
     </ng-container>
   `,
 })
-export class Dashboard {
+export class MyApps {
   #authService = inject(AuthService);
   #config = inject(AppConfigService);
 

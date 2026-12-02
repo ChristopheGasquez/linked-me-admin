@@ -76,7 +76,7 @@ describe('Login', () => {
     expect((await fieldErrors())[0]).toEqual([fr.auth.login.email.invalid]);
   });
 
-  it('signs in, loads the user and goes to the dashboard', async () => {
+  it('signs in, loads the user and goes to My apps', async () => {
     const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
     await submit();
 
@@ -88,7 +88,7 @@ describe('Login', () => {
     await fixture.whenStable();
 
     expect(TestBed.inject(AuthService).currentUser()?.permissions).toEqual(['realm:profile']);
-    expect(navigate).toHaveBeenCalledWith(['/dashboard']);
+    expect(navigate).toHaveBeenCalledWith(['/apps']);
   });
 
   describe('sent by another app', () => {
@@ -118,11 +118,11 @@ describe('Login', () => {
       expect(navigate).not.toHaveBeenCalled();
     });
 
-    it('goes to the dashboard when the app is not allowed', async () => {
+    it('goes to My apps when the app is not allowed', async () => {
       await signIn('https://evil.com/');
 
       expect(go).not.toHaveBeenCalled();
-      expect(navigate).toHaveBeenCalledWith(['/dashboard']);
+      expect(navigate).toHaveBeenCalledWith(['/apps']);
     });
   });
 

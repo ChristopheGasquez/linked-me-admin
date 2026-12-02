@@ -90,7 +90,7 @@ export class Login {
           if (returnUrl) {
             this.#returnUrls.go(returnUrl);
           } else {
-            this.#router.navigate(['/dashboard']);
+            this.#router.navigate(['/apps']);
           }
         }),
         catchError((err: HttpErrorResponse) => {

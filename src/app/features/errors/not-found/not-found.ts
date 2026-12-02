@@ -18,7 +18,7 @@ export class NotFound {
 
   actions = computed<InfoCardAction[]>(() => [
     this.#authService.isAuthenticated()
-      ? { type: 'link', labelKey: 'errors.notFound.dashboardLink', routerLink: ['/', 'dashboard'] }
+      ? { type: 'link', labelKey: 'errors.notFound.appsLink', routerLink: ['/', 'apps'] }
       : { type: 'link', labelKey: 'errors.notFound.loginLink', routerLink: ['/', 'auth', 'login'] },
   ]);
 }

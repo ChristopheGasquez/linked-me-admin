@@ -47,18 +47,18 @@ describe('guestGuard', () => {
     expect(result()).toBe(true);
   });
 
-  it('sends a signed-in user to the dashboard', () => {
+  it('sends a signed-in user to My apps', () => {
     TestBed.inject(AuthService).currentUser.set(testUser());
 
-    expect(TestBed.inject(Router).serializeUrl(runGuard()() as UrlTree)).toBe('/dashboard');
+    expect(TestBed.inject(Router).serializeUrl(runGuard()() as UrlTree)).toBe('/apps');
   });
 
-  it('sends a user with a session cookie to the dashboard', () => {
+  it('sends a user with a session cookie to My apps', () => {
     const result = runGuard();
 
     backend.expectOne('/auth/me').flush(testUser());
 
-    expect(TestBed.inject(Router).serializeUrl(result() as UrlTree)).toBe('/dashboard');
+    expect(TestBed.inject(Router).serializeUrl(result() as UrlTree)).toBe('/apps');
   });
 
   describe('sent by another app', () => {
@@ -78,12 +78,12 @@ describe('guestGuard', () => {
       expect(go).toHaveBeenCalledWith('https://app.gasquez.fr/projects');
     });
 
-    it('sends a signed-in user to the dashboard when the app is not allowed', () => {
+    it('sends a signed-in user to My apps when the app is not allowed', () => {
       TestBed.inject(AuthService).currentUser.set(testUser());
 
       const result = runGuard({ returnUrl: 'https://evil.com/' })();
 
-      expect(TestBed.inject(Router).serializeUrl(result as UrlTree)).toBe('/dashboard');
+      expect(TestBed.inject(Router).serializeUrl(result as UrlTree)).toBe('/apps');
       expect(go).not.toHaveBeenCalled();
     });
 

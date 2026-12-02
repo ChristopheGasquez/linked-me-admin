@@ -5,7 +5,7 @@ export interface AppConfig {
   turnstileSiteKey: string;
   // Comma-separated origins that /auth/login?returnUrl= may send the user back to
   returnUrlOrigins?: string;
-  // Planning app URL, linked from the dashboard (card hidden when empty)
+  // Planning app URL, linked from My apps (card hidden when empty)
   planningUrl?: string;
 }
 
