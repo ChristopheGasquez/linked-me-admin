@@ -55,7 +55,7 @@
       "rangeEmpty": "0 of {{ total }}"
     },
     "title": {
-      "dashboard": "Dashboard",
+      "apps": "My apps",
       "auth": {
         "login": "Sign in",
         "register": "Create an account",
@@ -87,10 +87,14 @@
       "loadError": "Unable to load the anti-bot check. Disable your ad blocker or reload the page."
     }
   },
-  "dashboard": {
+  "apps": {
     "empty": {
       "title": "No application linked to your account",
       "hint": "Application management is coming soon."
+    },
+    "planning": {
+      "title": "Planning",
+      "description": "Your typical weeks at a glance: create reusable weekly plannings for school, work, activities…"
     }
   },
   "auth": {
@@ -378,7 +382,7 @@
         "logout": "Sign out"
       },
       "sidenav": {
-        "dashboard": "Dashboard",
+        "apps": "My apps",
         "profile": "My profile",
         "users": "Users",
         "roles": "Roles",
@@ -638,19 +642,19 @@
       "title": "404 – Page not found",
       "description": "The page you are looking for does not exist or has been moved.",
       "loginLink": "Sign in",
-      "dashboardLink": "Back to dashboard"
+      "appsLink": "Back to my apps"
     },
     "workInProgress": {
       "title": "Work in progress",
       "description": "This section is under development and will be available soon.",
       "loginLink": "Sign in",
-      "dashboardLink": "Back to dashboard"
+      "appsLink": "Back to my apps"
     },
     "forbidden": {
       "title": "403 – Forbidden",
       "description": "You do not have the required permissions to access this page.",
       "loginLink": "Sign in",
-      "dashboardLink": "Back to dashboard"
+      "appsLink": "Back to my apps"
     }
   }
 }
