@@ -1,8 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { AppConfigService } from '../../core/services/app-config.service';
-import { AuthService } from '../../core/services/auth.service';
-import { fr, provideTestDefaults, testUser } from '../../../testing/test-providers';
+import { AppConfigService } from '../../../../core/services/app-config.service';
+import { AuthService } from '../../../../core/services/auth.service';
+import { fr, provideTestDefaults, testUser } from '../../../../../testing/test-providers';
 import { MyApps } from './my-apps';
 
 const PLANNING_URL = 'https://planning.gasquez.fr';
