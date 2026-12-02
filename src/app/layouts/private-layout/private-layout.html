@@ -13,7 +13,7 @@
       mat-icon-button
       routerLinkActive="active"
       [routerLinkActiveOptions]="{ exact: true }"
-      [routerLink]="['/', 'dashboard']"
+      [routerLink]="['/', 'apps']"
       [attr.aria-label]="'layout.private.nav.home' | transloco"
       [matTooltip]="'layout.private.nav.home' | transloco"
       [matTooltipShowDelay]="500">
@@ -43,12 +43,12 @@
       <a
         mat-list-item
         routerLinkActive="active"
-        #rlaDashboard="routerLinkActive"
-        [activated]="rlaDashboard.isActive"
+        #rlaApps="routerLinkActive"
+        [activated]="rlaApps.isActive"
         [routerLinkActiveOptions]="{ exact: true }"
-        [routerLink]="['/', 'dashboard']">
-        <mat-icon matListItemIcon>dashboard</mat-icon>
-        <span matListItemTitle>{{ 'layout.private.sidenav.dashboard' | transloco }}</span>
+        [routerLink]="['/', 'apps']">
+        <mat-icon matListItemIcon>apps</mat-icon>
+        <span matListItemTitle>{{ 'layout.private.sidenav.apps' | transloco }}</span>
       </a>
       <a
         mat-list-item

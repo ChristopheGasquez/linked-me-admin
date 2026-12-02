@@ -35,11 +35,7 @@ describe('PrivateLayout', () => {
   const navLinks = (selector = 'mat-nav-list a') =>
     Array.from(element().querySelectorAll(selector)).map((a) => a.getAttribute('href'));
 
-  async function render({
-    desktop = false,
-    permissions = [] as string[],
-    url = '/dashboard',
-  } = {}) {
+  async function render({ desktop = false, permissions = [] as string[], url = '/apps' } = {}) {
     TestBed.configureTestingModule({
       providers: [
         ...provideTestDefaults(),
@@ -48,7 +44,7 @@ describe('PrivateLayout', () => {
             path: '',
             component: PrivateLayout,
             children: [
-              { path: 'dashboard', component: PageStub },
+              { path: 'apps', component: PageStub },
               { path: 'me', component: PageStub },
               { path: 'admin/users', component: PageStub },
               { path: 'dirty', component: DirtyPage },
@@ -80,11 +76,11 @@ describe('PrivateLayout', () => {
   afterEach(() => backend.verify());
 
   it.each([
-    [[], ['/dashboard', '/me']],
-    [['realm:admin'], ['/dashboard', '/me', '/admin/users', '/admin/roles']],
+    [[], ['/apps', '/me']],
+    [['realm:admin'], ['/apps', '/me', '/admin/users', '/admin/roles']],
     [
       ['realm:audit', 'realm:task'],
-      ['/dashboard', '/me', '/admin/audit', '/admin/tasks'],
+      ['/apps', '/me', '/admin/audit', '/admin/tasks'],
     ],
   ])('shows the menu entries allowed by %j', async (permissions, links) => {
     await render({ permissions });
@@ -140,7 +136,7 @@ describe('PrivateLayout', () => {
 
   it.each([
     ['a page with unsaved changes', '/dirty', true],
-    ['a page without such check', '/dashboard', false],
+    ['a page without such check', '/apps', false],
   ])('on tab close, warns only for %s', async (_, url, warned) => {
     await render({ url });
 

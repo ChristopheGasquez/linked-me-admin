@@ -65,7 +65,7 @@ describe('InfoCard', () => {
         },
         {
           type: 'button',
-          labelKey: 'errors.notFound.dashboardLink',
+          labelKey: 'errors.notFound.appsLink',
           disabled: true,
           onClick: vi.fn(),
         },

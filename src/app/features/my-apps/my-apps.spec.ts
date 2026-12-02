@@ -3,12 +3,12 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { AppConfigService } from '../../core/services/app-config.service';
 import { AuthService } from '../../core/services/auth.service';
 import { fr, provideTestDefaults, testUser } from '../../../testing/test-providers';
-import { Dashboard } from './dashboard';
+import { MyApps } from './my-apps';
 
 const PLANNING_URL = 'https://planning.gasquez.fr';
 
-describe('Dashboard', () => {
-  let fixture: ComponentFixture<Dashboard>;
+describe('MyApps', () => {
+  let fixture: ComponentFixture<MyApps>;
 
   beforeEach(() => TestBed.configureTestingModule({ providers: provideTestDefaults() }));
 
@@ -17,7 +17,7 @@ describe('Dashboard', () => {
   async function render(permissions: string[], planningUrl = PLANNING_URL): Promise<HTMLElement> {
     vi.spyOn(TestBed.inject(AppConfigService), 'planningUrl', 'get').mockReturnValue(planningUrl);
     TestBed.inject(AuthService).currentUser.set(testUser(permissions));
-    fixture = TestBed.createComponent(Dashboard);
+    fixture = TestBed.createComponent(MyApps);
     await fixture.whenStable();
     return fixture.nativeElement;
   }
@@ -25,17 +25,17 @@ describe('Dashboard', () => {
   function expectEmptyState(element: HTMLElement): void {
     expect(element.querySelector('.app-card')).toBeNull();
     expect(element.querySelector('.empty-state__title')?.textContent?.trim()).toBe(
-      fr.dashboard.empty.title,
+      fr.apps.empty.title,
     );
     expect(element.querySelector('.empty-state__hint')?.textContent?.trim()).toBe(
-      fr.dashboard.empty.hint,
+      fr.apps.empty.hint,
     );
   }
 
   it('shows the title', async () => {
     const element = await render([]);
 
-    expect(element.querySelector('h1')?.textContent?.trim()).toBe(fr.common.title.dashboard);
+    expect(element.querySelector('h1')?.textContent?.trim()).toBe(fr.common.title.apps);
   });
 
   it('links to the Planning app for a user with realm:planning', async () => {
@@ -44,10 +44,10 @@ describe('Dashboard', () => {
     const card = element.querySelector<HTMLAnchorElement>('a.app-card');
     expect(card?.getAttribute('href')).toBe(PLANNING_URL);
     expect(card?.querySelector('.app-card__title')?.textContent?.trim()).toBe(
-      fr.dashboard.apps.planning.title,
+      fr.apps.planning.title,
     );
     expect(card?.querySelector('.app-card__description')?.textContent?.trim()).toBe(
-      fr.dashboard.apps.planning.description,
+      fr.apps.planning.description,
     );
     expect(element.querySelector('app-empty-state')).toBeNull();
   });

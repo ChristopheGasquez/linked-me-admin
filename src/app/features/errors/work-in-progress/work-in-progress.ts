@@ -20,8 +20,8 @@ export class WorkInProgress {
     this.#authService.isAuthenticated()
       ? {
           type: 'link',
-          labelKey: 'errors.workInProgress.dashboardLink',
-          routerLink: ['/', 'dashboard'],
+          labelKey: 'errors.workInProgress.appsLink',
+          routerLink: ['/', 'apps'],
         }
       : {
           type: 'link',

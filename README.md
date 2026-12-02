@@ -38,12 +38,12 @@ npm install
 
 The app loads its runtime configuration from `public/config.json` at startup (via `provideAppInitializer`).
 
-| Key                | Description                                                                 |
-| ------------------ | --------------------------------------------------------------------------- |
-| `apiUrl`           | Base URL of the linked-me API                                               |
-| `turnstileSiteKey` | Cloudflare Turnstile site key                                               |
-| `returnUrlOrigins` | Comma-separated origins allowed as `returnUrl` after sign-in                |
-| `planningUrl`      | URL of the Planning app, linked from the dashboard (card hidden when empty) |
+| Key                | Description                                                           |
+| ------------------ | --------------------------------------------------------------------- |
+| `apiUrl`           | Base URL of the linked-me API                                         |
+| `turnstileSiteKey` | Cloudflare Turnstile site key                                         |
+| `returnUrlOrigins` | Comma-separated origins allowed as `returnUrl` after sign-in          |
+| `planningUrl`      | URL of the Planning app, linked from My apps (card hidden when empty) |
 
 In development, `public/config.json` is committed with a local fallback value and ignored from git tracking:
 
@@ -96,7 +96,7 @@ src/
 │   ├── features/           # Lazy-loaded features
 │   │   ├── auth/           #   Authentication pages
 │   │   ├── audit/          #   Audit logs (/admin/audit)
-│   │   ├── dashboard/      #   Dashboard
+│   │   ├── my-apps/        #   My apps
 │   │   ├── errors/         #   Error pages (401, 403, 404, WIP)
 │   │   ├── profile/        #   User profile (/me)
 │   │   ├── roles/          #   Roles management (/admin/roles)
@@ -137,11 +137,13 @@ Sessions rely on HttpOnly cookies set by the API (`withCredentials` on every API
 | 404 Not Found    | `/**`  |
 | Work in progress | `/wip` |
 
-### Dashboard
+### My apps
 
-| Page      | Route        |
-| --------- | ------------ |
-| Dashboard | `/dashboard` |
+| Page    | Route   |
+| ------- | ------- |
+| My apps | `/apps` |
+
+`/` redirects to `/apps`.
 
 ### Mon compte
 
@@ -189,7 +191,7 @@ At container startup, `docker-entrypoint.sh`:
 | `API_URL`            | Base URL of the linked-me API                                                                                |
 | `PORT`               | Port Nginx listens on (injected by Railway)                                                                  |
 | `RETURN_URL_ORIGINS` | Origins of the apps allowed to send users here to sign in (comma-separated, exact: `https://app.gasquez.fr`) |
-| `PLANNING_URL`       | URL of the Planning app, linked from the dashboard card shown to users with `realm:planning`                 |
+| `PLANNING_URL`       | URL of the Planning app, linked from the My apps card shown to users with `realm:planning`                   |
 
 The API must be on the same site as the front (e.g. `linked-me-admin.gasquez.fr` → `linked-me-api.gasquez.fr`): the session cookies are `SameSite=Strict`, so a `*.up.railway.app` API URL would not work.
 
@@ -199,7 +201,7 @@ Nginx sends a `Content-Security-Policy` header on `index.html`; `connect-src` is
 
 An app on the same site sends signed-out users to `/auth/login?returnUrl=<url>`; they come back to `<url>` once signed in, or straight away if already signed in. Requirements:
 
-- the app origin is listed in `RETURN_URL_ORIGINS` (any other `returnUrl` is ignored: the user lands on the dashboard) and in the API allowed origins;
+- the app origin is listed in `RETURN_URL_ORIGINS` (any other `returnUrl` is ignored: the user lands on My apps) and in the API allowed origins;
 - the app calls the API with credentials (`withCredentials` / `credentials: 'include'`): the session cookies belong to the API host, so they are shared by every app calling it;
 - the app refreshes the session itself (`POST /auth/refresh` on a 401 without `code`).
 

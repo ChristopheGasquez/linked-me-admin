@@ -32,11 +32,11 @@ describe('Error pages', () => {
     ['NotFound', NotFound, fr.errors.notFound],
     ['WorkInProgress', WorkInProgress, fr.errors.workInProgress],
   ])('%s', (_, page, texts) => {
-    it('offers to go back to the dashboard when logged in', async () => {
+    it('offers to go back to My apps when logged in', async () => {
       expect(await render(page, true)).toEqual({
         title: texts.title,
         description: texts.description,
-        links: [[texts.dashboardLink, '/dashboard']],
+        links: [[texts.appsLink, '/apps']],
       });
     });
 

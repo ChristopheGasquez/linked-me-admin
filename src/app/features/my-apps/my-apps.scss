@@ -1,7 +1,7 @@
 :host {
   display: contents;
 
-  .dashboard {
+  .my-apps {
     display: flex;
     flex-direction: column;
     gap: var(--lma-spacing-gap--xl);
@@ -14,7 +14,7 @@
       margin: 0;
     }
 
-    &__apps {
+    &__list {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(var(--lma-container-width--xxxs), 1fr));
       gap: var(--lma-spacing-gap--xl);

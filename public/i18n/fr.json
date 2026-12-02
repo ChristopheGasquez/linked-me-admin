@@ -55,7 +55,7 @@
       "rangeEmpty": "0 sur {{ total }}"
     },
     "title": {
-      "dashboard": "Tableau de bord",
+      "apps": "Mes applications",
       "auth": {
         "login": "Connexion",
         "register": "Créer un compte",
@@ -87,16 +87,14 @@
       "loadError": "Impossible de charger la vérification anti-robot. Désactivez votre bloqueur de publicité ou rechargez la page."
     }
   },
-  "dashboard": {
+  "apps": {
     "empty": {
       "title": "Aucune application liée à votre compte",
       "hint": "La gestion des applications arrive bientôt."
     },
-    "apps": {
-      "planning": {
-        "title": "Planning",
-        "description": "Vos semaines types, en un coup d'œil : créez des plannings hebdomadaires réutilisables pour l'école, le travail, les activités…"
-      }
+    "planning": {
+      "title": "Planning",
+      "description": "Vos semaines types, en un coup d'œil : créez des plannings hebdomadaires réutilisables pour l'école, le travail, les activités…"
     }
   },
   "auth": {
@@ -384,7 +382,7 @@
         "logout": "Se déconnecter"
       },
       "sidenav": {
-        "dashboard": "Tableau de bord",
+        "apps": "Mes applications",
         "profile": "Mon profil",
         "users": "Utilisateurs",
         "roles": "Rôles",
@@ -644,19 +642,19 @@
       "title": "404 – Page introuvable",
       "description": "La page que vous recherchez n'existe pas ou a été déplacée.",
       "loginLink": "Se connecter",
-      "dashboardLink": "Retour au tableau de bord"
+      "appsLink": "Retour à mes applications"
     },
     "workInProgress": {
       "title": "En construction",
       "description": "Cette section est en cours de développement. Elle sera disponible très prochainement.",
       "loginLink": "Se connecter",
-      "dashboardLink": "Retour au tableau de bord"
+      "appsLink": "Retour à mes applications"
     },
     "forbidden": {
       "title": "403 – Accès refusé",
       "description": "Vous n'avez pas les permissions nécessaires pour accéder à cette page.",
       "loginLink": "Se connecter",
-      "dashboardLink": "Retour au tableau de bord"
+      "appsLink": "Retour à mes applications"
     }
   }
 }

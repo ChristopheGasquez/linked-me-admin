@@ -6,21 +6,21 @@ import { PrivateLayout } from './layouts/private-layout/private-layout';
 import { PublicLayout } from './layouts/public-layout/public-layout';
 
 export const routes: Routes = [
-  { path: '', redirectTo: '/dashboard', pathMatch: 'full' },
+  { path: '', redirectTo: '/apps', pathMatch: 'full' },
   {
     path: 'auth',
     component: PublicLayout,
     loadChildren: () => import('./features/auth/auth.routes').then((m) => m.authRoutes),
   },
   {
-    path: 'dashboard',
+    path: 'apps',
     component: PrivateLayout,
     canActivate: [isAuthenticatedGuard],
     children: [
       {
         path: '',
-        title: 'common.title.dashboard',
-        loadComponent: () => import('./features/dashboard/dashboard').then((m) => m.Dashboard),
+        title: 'common.title.apps',
+        loadComponent: () => import('./features/my-apps/my-apps').then((m) => m.MyApps),
       },
     ],
   },

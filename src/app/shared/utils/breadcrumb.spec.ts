@@ -34,7 +34,7 @@ const routes: Routes = [
       },
     ],
   },
-  { path: 'dashboard', component: Page },
+  { path: 'apps', component: Page },
 ];
 
 async function parentsAt(url: string) {
@@ -65,6 +65,6 @@ describe('breadcrumbParents', () => {
   });
 
   it('returns no parent when no ancestor has a breadcrumb', async () => {
-    expect(await parentsAt('/dashboard')).toEqual([]);
+    expect(await parentsAt('/apps')).toEqual([]);
   });
 });
