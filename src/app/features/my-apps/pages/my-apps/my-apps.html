@@ -1,0 +1,37 @@
+<ng-container *transloco="let t">
+  <div class="my-apps">
+    <h1 class="my-apps__title">{{ t('common.title.apps') }}</h1>
+    @if (showPlanning()) {
+      <div class="my-apps__list">
+        <a
+          class="app-card"
+          [href]="planningUrl">
+          <mat-card appearance="outlined">
+            <div
+              class="app-card__screens"
+              (mouseenter)="paused.set(true)"
+              (mouseleave)="paused.set(false)">
+              @for (screen of planningScreens; track screen; let i = $index) {
+                <img
+                  [src]="screen"
+                  alt=""
+                  [class.active]="i === slide()" />
+              }
+            </div>
+            <mat-card-content class="app-card__content">
+              <h2 class="app-card__title">{{ t('apps.planning.title') }}</h2>
+              <p class="app-card__description">
+                {{ t('apps.planning.description') }}
+              </p>
+            </mat-card-content>
+          </mat-card>
+        </a>
+      </div>
+    } @else {
+      <app-empty-state
+        icon="apps"
+        titleKey="apps.empty.title"
+        hintKey="apps.empty.hint" />
+    }
+  </div>
+</ng-container>

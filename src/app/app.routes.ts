@@ -16,13 +16,7 @@ export const routes: Routes = [
     path: 'apps',
     component: PrivateLayout,
     canActivate: [isAuthenticatedGuard],
-    children: [
-      {
-        path: '',
-        title: 'common.title.apps',
-        loadComponent: () => import('./features/my-apps/my-apps').then((m) => m.MyApps),
-      },
-    ],
+    loadChildren: () => import('./features/my-apps/my-apps.routes').then((m) => m.myAppsRoutes),
   },
   {
     path: 'me',
