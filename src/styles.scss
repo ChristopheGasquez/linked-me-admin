@@ -11,6 +11,7 @@
 @use 'styles/components/icon';
 @use 'styles/components/input';
 @use 'styles/components/heading';
+@use 'styles/components/app-loader';
 
 //// A11Y ////
 @use '@angular/cdk' as cdk;
