@@ -7,6 +7,8 @@ export interface AppConfig {
   returnUrlOrigins?: string;
   // Planning app URL, linked from My apps (card hidden when empty)
   planningUrl?: string;
+  // Mot Dit app URL, linked from My apps (card hidden when empty)
+  motditUrl?: string;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -38,5 +40,9 @@ export class AppConfigService {
 
   get planningUrl(): string {
     return this.config.planningUrl ?? '';
+  }
+
+  get motditUrl(): string {
+    return this.config.motditUrl ?? '';
   }
 }

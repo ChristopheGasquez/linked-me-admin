@@ -95,6 +95,10 @@
     "planning": {
       "title": "Planning",
       "description": "Vos semaines types, en un coup d'œil : créez des plannings hebdomadaires réutilisables pour l'école, le travail, les activités…"
+    },
+    "motdit": {
+      "title": "Mot Dit",
+      "description": "Vous avez 6 essais pour trouver un mot de 5 à 8 lettres, dans la langue et la longueur de votre choix. Jouez en illimité, hors ligne ou connecté."
     }
   },
   "auth": {
