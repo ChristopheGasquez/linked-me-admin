@@ -53,4 +53,18 @@ describe('AppConfigService', () => {
 
     expect(config.planningUrl).toBe(expected);
   });
+
+  it.each([
+    ['missing', undefined, ''],
+    ['set', 'https://motdit.gasquez.fr', 'https://motdit.gasquez.fr'],
+  ])('reads the Mot Dit URL (%s)', async (_, motditUrl, expected) => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+      new Response(JSON.stringify({ apiUrl: 'https://api.test', motditUrl })),
+    );
+    const config = TestBed.inject(AppConfigService);
+
+    await config.load();
+
+    expect(config.motditUrl).toBe(expected);
+  });
 });

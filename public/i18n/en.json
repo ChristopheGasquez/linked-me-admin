@@ -95,6 +95,10 @@
     "planning": {
       "title": "Planning",
       "description": "Your typical weeks at a glance: create reusable weekly plannings for school, work, activities…"
+    },
+    "motdit": {
+      "title": "Mot Dit",
+      "description": "You have 6 tries to find a 5- to 8-letter word, in the language and length of your choice. Play as much as you like, offline or signed in."
     }
   },
   "auth": {
