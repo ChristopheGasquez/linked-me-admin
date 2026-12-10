@@ -6,6 +6,7 @@ import { fr, provideTestDefaults, testUser } from '../../../../../testing/test-p
 import { MyApps } from './my-apps';
 
 const PLANNING_URL = 'https://planning.gasquez.fr';
+const MOTDIT_URL = 'https://motdit.gasquez.fr';
 
 describe('MyApps', () => {
   let fixture: ComponentFixture<MyApps>;
@@ -14,8 +15,13 @@ describe('MyApps', () => {
 
   afterEach(() => vi.restoreAllMocks());
 
-  async function render(permissions: string[], planningUrl = PLANNING_URL): Promise<HTMLElement> {
-    vi.spyOn(TestBed.inject(AppConfigService), 'planningUrl', 'get').mockReturnValue(planningUrl);
+  async function render(
+    permissions: string[],
+    { planningUrl = PLANNING_URL, motditUrl = MOTDIT_URL } = {},
+  ): Promise<HTMLElement> {
+    const config = TestBed.inject(AppConfigService);
+    vi.spyOn(config, 'planningUrl', 'get').mockReturnValue(planningUrl);
+    vi.spyOn(config, 'motditUrl', 'get').mockReturnValue(motditUrl);
     TestBed.inject(AuthService).currentUser.set(testUser(permissions));
     fixture = TestBed.createComponent(MyApps);
     await fixture.whenStable();
@@ -32,6 +38,9 @@ describe('MyApps', () => {
     );
   }
 
+  const cardTitles = (element: HTMLElement) =>
+    [...element.querySelectorAll('.app-card__title')].map((title) => title.textContent?.trim());
+
   it('shows the title', async () => {
     const element = await render([]);
 
@@ -41,20 +50,49 @@ describe('MyApps', () => {
   it('links to the Planning app for a user with realm:planning', async () => {
     const element = await render(['realm:planning']);
 
-    const card = element.querySelector<HTMLAnchorElement>('a.app-card');
-    expect(card?.getAttribute('href')).toBe(PLANNING_URL);
-    expect(card?.querySelector('.app-card__title')?.textContent?.trim()).toBe(
+    const cards = element.querySelectorAll<HTMLAnchorElement>('a.app-card');
+    expect(cards).toHaveLength(1);
+    expect(cards[0].getAttribute('href')).toBe(PLANNING_URL);
+    expect(cards[0].querySelector('.app-card__title')?.textContent?.trim()).toBe(
       fr.apps.planning.title,
     );
-    expect(card?.querySelector('.app-card__description')?.textContent?.trim()).toBe(
+    expect(cards[0].querySelector('.app-card__description')?.textContent?.trim()).toBe(
       fr.apps.planning.description,
     );
     expect(element.querySelector('app-empty-state')).toBeNull();
   });
 
+  it('links to the Mot Dit app for a user with realm:motdit', async () => {
+    const element = await render(['realm:motdit']);
+
+    const cards = element.querySelectorAll<HTMLAnchorElement>('a.app-card');
+    expect(cards).toHaveLength(1);
+    expect(cards[0].getAttribute('href')).toBe(MOTDIT_URL);
+    expect(cards[0].querySelector('.app-card__title')?.textContent?.trim()).toBe(
+      fr.apps.motdit.title,
+    );
+    expect(cards[0].querySelector('.app-card__description')?.textContent?.trim()).toBe(
+      fr.apps.motdit.description,
+    );
+  });
+
+  it('shows both cards, Planning first, for a user with both realms', async () => {
+    const element = await render(['realm:planning', 'realm:motdit']);
+
+    expect(cardTitles(element)).toEqual([fr.apps.planning.title, fr.apps.motdit.title]);
+  });
+
+  it('hides a card whose URL is not configured', async () => {
+    const element = await render(['realm:planning', 'realm:motdit'], { planningUrl: '' });
+
+    expect(cardTitles(element)).toEqual([fr.apps.motdit.title]);
+  });
+
   describe('screenshots', () => {
-    const activeScreen = (element: HTMLElement) =>
-      element.querySelector('.app-card__screens img.active')?.getAttribute('src');
+    const activeScreens = (element: HTMLElement) =>
+      [...element.querySelectorAll('.app-card__screens img.active')].map((img) =>
+        img.getAttribute('src'),
+      );
 
     beforeEach(() => vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] }));
 
@@ -65,21 +103,32 @@ describe('MyApps', () => {
       await fixture.whenStable();
     }
 
-    it('shows the first screenshot', async () => {
-      const element = await render(['realm:planning']);
+    it('shows the first screenshot of each card', async () => {
+      const element = await render(['realm:planning', 'realm:motdit']);
 
-      expect(element.querySelectorAll('.app-card__screens img')).toHaveLength(4);
-      expect(activeScreen(element)).toBe('images/apps/planning-1.jpg');
+      const [planning, motdit] = element.querySelectorAll('.app-card__screens');
+      expect(planning.querySelectorAll('img')).toHaveLength(4);
+      expect(motdit.querySelectorAll('img')).toHaveLength(4);
+      expect(activeScreens(element)).toEqual([
+        'images/apps/planning-1.jpg',
+        'images/apps/motdit-1.jpg',
+      ]);
     });
 
     it('moves to the next screenshot every 4 seconds and loops', async () => {
-      const element = await render(['realm:planning']);
+      const element = await render(['realm:planning', 'realm:motdit']);
 
       await wait(4000);
-      expect(activeScreen(element)).toBe('images/apps/planning-2.jpg');
+      expect(activeScreens(element)).toEqual([
+        'images/apps/planning-2.jpg',
+        'images/apps/motdit-2.jpg',
+      ]);
 
       await wait(12000);
-      expect(activeScreen(element)).toBe('images/apps/planning-1.jpg');
+      expect(activeScreens(element)).toEqual([
+        'images/apps/planning-1.jpg',
+        'images/apps/motdit-1.jpg',
+      ]);
     });
 
     it('pauses while hovered', async () => {
@@ -88,11 +137,11 @@ describe('MyApps', () => {
 
       screens.dispatchEvent(new MouseEvent('mouseenter'));
       await wait(8000);
-      expect(activeScreen(element)).toBe('images/apps/planning-1.jpg');
+      expect(activeScreens(element)).toEqual(['images/apps/planning-1.jpg']);
 
       screens.dispatchEvent(new MouseEvent('mouseleave'));
       await wait(4000);
-      expect(activeScreen(element)).toBe('images/apps/planning-2.jpg');
+      expect(activeScreens(element)).toEqual(['images/apps/planning-2.jpg']);
     });
 
     it('does not autoplay when reduced motion is requested', async () => {
@@ -100,15 +149,17 @@ describe('MyApps', () => {
       const element = await render(['realm:planning']);
 
       await wait(8000);
-      expect(activeScreen(element)).toBe('images/apps/planning-1.jpg');
+      expect(activeScreens(element)).toEqual(['images/apps/planning-1.jpg']);
     });
   });
 
-  it('shows the empty state without realm:planning', async () => {
+  it('shows the empty state without any app realm', async () => {
     expectEmptyState(await render(['realm:admin']));
   });
 
-  it('shows the empty state when no Planning URL is configured', async () => {
-    expectEmptyState(await render(['realm:planning'], ''));
+  it('shows the empty state when no app URL is configured', async () => {
+    expectEmptyState(
+      await render(['realm:planning', 'realm:motdit'], { planningUrl: '', motditUrl: '' }),
+    );
   });
 });
